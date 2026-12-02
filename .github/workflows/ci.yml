@@ -21,7 +21,7 @@ jobs:
       matrix:
         python: ["3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
@@ -39,7 +39,7 @@ jobs:
     name: Shell và JavaScript
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: ShellCheck
         run: |
           mapfile -t scripts < <(grep -rlE '^#!/usr/bin/(env )?bash' scripts rootfs)
@@ -55,7 +55,7 @@ jobs:
     name: Giao diện ứng dụng
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
@@ -75,7 +75,7 @@ jobs:
     steps:
       - name: Chuẩn bị
         run: pacman -Syu --noconfirm --needed git python archiso
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Gói và xung đột tệp
         run: |
           pacman -Fy --noconfirm

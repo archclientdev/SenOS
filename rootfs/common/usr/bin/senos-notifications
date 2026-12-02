@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+# Thông báo. Ưu tiên cấu hình trong ~/.config/swaync.
+set -euo pipefail
+base="${XDG_CONFIG_HOME:-$HOME/.config}/swaync"
+config="$base/config.json"
+style="$base/style.css"
+[[ -f $config ]] || config=/usr/share/senos/swaync/config.json
+[[ -f $style ]] || style=/usr/share/senos/swaync/style.css
+exec swaync --config "$config" --style "$style"

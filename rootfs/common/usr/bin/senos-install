@@ -1,0 +1,10 @@
+#!/usr/bin/python3 -I
+"""Trình cài đặt SenOS."""
+
+import sys
+
+sys.path.insert(0, "/usr/lib/senos")
+
+from senos.installer.cli import main  # noqa: E402
+
+sys.exit(main())

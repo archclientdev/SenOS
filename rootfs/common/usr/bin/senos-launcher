@@ -1,0 +1,6 @@
+#!/usr/bin/bash
+# Danh sách ứng dụng. Tệp ~/.config/fuzzel/fuzzel.ini (nếu có) được ưu tiên.
+set -euo pipefail
+config="${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/fuzzel.ini"
+[[ -f $config ]] || config=/usr/share/senos/fuzzel/fuzzel.ini
+exec fuzzel --config "$config" "$@"

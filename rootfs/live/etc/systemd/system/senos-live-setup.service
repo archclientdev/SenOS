@@ -1,0 +1,12 @@
+[Unit]
+Description=Tạo tài khoản cho phiên SenOS chạy từ USB
+ConditionPathIsDirectory=/run/archiso
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/senos/live-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,43 @@
+// Thông tin hệ thống của SenOS (fastfetch và neofetch).
+{
+  "logo": {
+    "type": "file",
+    "source": "/usr/share/senos/fastfetch/logo.txt",
+    "color": {
+      "1": "38;2;253;165;195",
+      "2": "38;2;228;87;141",
+      "3": "38;2;185;59;112",
+      "4": "38;2;245;208;111",
+      "5": "38;2;76;167;122"
+    },
+    "padding": { "top": 1, "left": 1, "right": 3 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "38;2;248;145;180", "title": "38;2;245;208;111" }
+  },
+  "modules": [
+    "title",
+    "separator",
+    { "type": "os", "key": "OS     " },
+    { "type": "host", "key": "Máy    " },
+    { "type": "kernel", "key": "Nhân   " },
+    { "type": "uptime", "key": "Đã bật " },
+    { "type": "packages", "key": "Gói    " },
+    { "type": "shell", "key": "Shell  " },
+    { "type": "wm", "key": "Desktop" },
+    { "type": "terminal", "key": "Console" },
+    { "type": "cpu", "key": "CPU    " },
+    { "type": "gpu", "key": "GPU    " },
+    { "type": "memory", "key": "RAM    " },
+    { "type": "disk", "key": "Ổ đĩa  ", "folders": "/" },
+    { "type": "battery", "key": "Pin    " },
+    {
+      "type": "command",
+      "key": "Android",
+      "text": "if ! command -v waydroid >/dev/null; then echo 'chưa cài Waydroid'; elif [ -f /var/lib/waydroid/waydroid.cfg ]; then echo 'Waydroid đã thiết lập'; else echo 'chưa thiết lập (sudo senos-android setup)'; fi"
+    },
+    "break",
+    "colors"
+  ]
+}

@@ -1,0 +1,13 @@
+# Thêm vào USB (cùng desktop, hardware, apps, android và gói của archiso)
+sudo
+python
+networkmanager
+wpa_supplicant
+less
+arch-install-scripts
+archlinux-keyring
+reflector
+gptfdisk
+btrfs-progs
+dosfstools
+e2fsprogs

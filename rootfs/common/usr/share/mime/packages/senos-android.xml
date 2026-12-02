@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-xapk">
+    <comment>Android app bundle (XAPK)</comment>
+    <comment xml:lang="vi">Gói ứng dụng Android XAPK</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.xapk" weight="60"/>
+    <icon name="senos-android"/>
+  </mime-type>
+  <mime-type type="application/x-apks">
+    <comment>Android app bundle (APKS)</comment>
+    <comment xml:lang="vi">Gói ứng dụng Android APKS</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.apks" weight="60"/>
+    <icon name="senos-android"/>
+  </mime-type>
+  <mime-type type="application/x-apkm">
+    <comment>Android app bundle (APKM)</comment>
+    <comment xml:lang="vi">Gói ứng dụng Android APKM</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.apkm" weight="60"/>
+    <icon name="senos-android"/>
+  </mime-type>
+</mime-info>

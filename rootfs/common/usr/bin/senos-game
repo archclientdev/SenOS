@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+# Chạy một chương trình ở chế độ hiệu năng cao, xong thì trả lại chế độ cũ.
+# Trong Steam, đặt tùy chọn khởi chạy: senos-game %command%
+set -euo pipefail
+if (($# == 0)); then
+    echo "Dùng: senos-game <lệnh> [tham số...]" >&2
+    exit 2
+fi
+if command -v powerprofilesctl >/dev/null &&
+    powerprofilesctl list 2>/dev/null | grep -q 'performance:'; then
+    exec powerprofilesctl launch --profile performance --reason "senos-game" -- "$@"
+fi
+exec "$@"

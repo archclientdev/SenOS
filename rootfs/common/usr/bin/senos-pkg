@@ -1,0 +1,10 @@
+#!/usr/bin/python3 -I
+"""Cài ứng dụng Android từ tệp."""
+
+import sys
+
+sys.path.insert(0, "/usr/lib/senos")
+
+from senos.pkg.cli import main  # noqa: E402
+
+sys.exit(main())

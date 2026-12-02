@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SenOS Package Installer
+Name[vi]=Cài gói Android
+Comment=Install APK, XAPK, APKS and APKM files
+Comment[vi]=Cài tệp APK, XAPK, APKS và APKM
+Exec=senos-pkg open %f
+Icon=senos-android
+Terminal=false
+NoDisplay=true
+Categories=System;
+MimeType=application/vnd.android.package-archive;application/x-xapk;application/x-apks;application/x-apkm;

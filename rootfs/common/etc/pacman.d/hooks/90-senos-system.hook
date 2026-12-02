@@ -1,0 +1,12 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+Target = shared-mime-info
+Target = desktop-file-utils
+
+[Action]
+Description = Áp dụng nhận diện SenOS...
+When = PostTransaction
+Exec = /usr/lib/senos/system-apply

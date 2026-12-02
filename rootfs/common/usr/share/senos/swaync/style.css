@@ -1,0 +1,114 @@
+/* Bảng thông báo của SenOS */
+@define-color deep #08262a;
+@define-color pond #0d3236;
+@define-color raised #134146;
+@define-color hover #185056;
+@define-color line #2b6164;
+@define-color mist #edf8f4;
+@define-color dim #a6cbc4;
+@define-color petal #f891b4;
+@define-color coral #ff9a86;
+@define-color ink #2a0a17;
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.control-center {
+  background: alpha(@deep, 0.94);
+  color: @mist;
+  border: 1px solid @line;
+  border-radius: 18px;
+  padding: 10px;
+}
+
+.notification-row {
+  background: transparent;
+  outline: none;
+}
+
+.notification {
+  background: @raised;
+  color: @mist;
+  border: 1px solid @line;
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.notification.critical {
+  border-color: @coral;
+}
+
+.floating-notifications .notification {
+  background: alpha(@deep, 0.96);
+}
+
+.summary {
+  color: @mist;
+  font-weight: 700;
+}
+
+.body,
+.time {
+  color: @dim;
+}
+
+.close-button {
+  background: @hover;
+  color: @mist;
+  border-radius: 999px;
+}
+
+.close-button:hover {
+  background: @coral;
+  color: @ink;
+}
+
+.notification-action,
+.widget-title > button,
+.widget-buttons-grid button {
+  background: @raised;
+  color: @mist;
+  border: 1px solid @line;
+  border-radius: 10px;
+}
+
+.notification-action:hover,
+.widget-title > button:hover,
+.widget-buttons-grid button:hover {
+  background: @hover;
+}
+
+.widget-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 6px 8px;
+}
+
+.widget-title > button {
+  font-size: 13px;
+  padding: 4px 12px;
+}
+
+.widget-buttons-grid {
+  margin: 4px;
+}
+
+.widget-buttons-grid button {
+  padding: 10px 6px;
+}
+
+.widget-volume,
+.widget-dnd,
+.widget-mpris {
+  margin: 4px 8px;
+}
+
+.widget-dnd > switch:checked {
+  background: @petal;
+}
+
+scale highlight {
+  background: @petal;
+  border-radius: 999px;
+}

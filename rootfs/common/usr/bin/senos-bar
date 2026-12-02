@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+# Thanh trạng thái và dock. Ưu tiên cấu hình trong ~/.config/waybar.
+set -euo pipefail
+base="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
+config="$base/config.jsonc"
+style="$base/style.css"
+[[ -f $config ]] || config=/usr/share/senos/waybar/config.jsonc
+[[ -f $style ]] || style=/usr/share/senos/waybar/style.css
+pkill -x -u "$UID" waybar || true
+exec waybar --config "$config" --style "$style"

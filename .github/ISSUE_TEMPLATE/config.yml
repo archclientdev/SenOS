@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Báo lỗ hổng bảo mật
+    url: https://github.com/archclientdev/SenOS/security/advisories/new
+    about: Đừng đăng chi tiết khai thác trong issue công khai. Dùng đường báo riêng này.
+  - name: Cách kiểm thử SenOS
+    url: https://github.com/archclientdev/SenOS/blob/main/docs/TESTING.md
+    about: Phần nào đã được thử, phần nào chưa, và cách thử trong máy ảo.

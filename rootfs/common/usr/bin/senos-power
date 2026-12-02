@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# Menu nguồn.
+set -euo pipefail
+choice=$(printf '%s\n' "Khóa màn hình" "Ngủ" "Đăng xuất" "Khởi động lại" "Tắt máy" |
+    senos-launcher --dmenu --prompt "Nguồn  " --lines 5 --width 28) || exit 0
+case "$choice" in
+    "Khóa màn hình") senos-lock ;;
+    "Ngủ") systemctl suspend ;;
+    "Đăng xuất") hyprctl dispatch 'hl.dsp.exit()' ;;
+    "Khởi động lại") systemctl reboot ;;
+    "Tắt máy") systemctl poweroff ;;
+esac

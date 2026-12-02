@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+# neofetch đã ngừng phát triển. Trên SenOS lệnh này chạy fastfetch với giao diện SenOS.
+exec fastfetch

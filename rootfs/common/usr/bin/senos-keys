@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+# Bảng phím tắt.
+set -euo pipefail
+senos-launcher --dmenu --prompt "Phím tắt  " --width 64 --lines 18 \
+    </usr/share/senos/keys.txt >/dev/null || true

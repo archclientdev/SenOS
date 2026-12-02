@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenOS Cài gói</title>
+  <link rel="icon" href="/assets/lotus.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/pkg.css">
+</head>
+<body>
+  <main>
+    <div class="content">
+      <p class="notice error" id="offline" role="alert" hidden>Mất kết nối với trình cài gói.</p>
+      <p class="loading" id="loading">Đang đọc gói...</p>
+
+      <section id="problem" hidden>
+        <h1>Không mở được gói này</h1>
+        <p class="notice error" id="problem-text" role="alert"></p>
+      </section>
+
+      <section id="package" hidden>
+        <header>
+          <div class="icon" id="icon" aria-hidden="true"></div>
+          <div>
+            <h1 id="label"></h1>
+            <p id="identity"></p>
+          </div>
+        </header>
+        <dl id="facts"></dl>
+        <div id="warnings"></div>
+        <details id="permission-box">
+          <summary id="permission-title"></summary>
+          <ul id="permissions"></ul>
+        </details>
+        <p class="source" id="source"></p>
+        <div id="status" hidden>
+          <div class="meter" role="progressbar" aria-label="Tiến trình cài đặt" aria-valuemin="0" aria-valuemax="100" id="bar"><span id="bar-fill"></span></div>
+          <p id="message" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <button type="button" id="close">Hủy</button>
+      <button type="button" id="install" class="primary" hidden>Cài đặt</button>
+      <button type="button" id="launch" class="primary" hidden>Mở ứng dụng</button>
+    </footer>
+  </main>
+  <script src="/assets/api.js"></script>
+  <script src="/assets/pkg.js"></script>
+</body>
+</html>

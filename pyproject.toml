@@ -1,0 +1,27 @@
+[project]
+name = "senos-tools"
+description = "Công cụ hệ thống của SenOS: trình cài đặt, cài gói Android và quản lý Waydroid"
+version = "0.3.2"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PTH", "RUF"]
+# Chuỗi tiếng Việt dùng nhiều ký tự mà ruff coi là "dễ nhầm".
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["senos"]

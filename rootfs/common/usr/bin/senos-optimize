@@ -1,0 +1,10 @@
+#!/usr/bin/python3 -I
+"""Tối ưu SenOS: xem trạng thái, bộ lập lịch, kho CachyOS."""
+
+import sys
+
+sys.path.insert(0, "/usr/lib/senos")
+
+from senos.optimize.cli import main  # noqa: E402
+
+sys.exit(main())

@@ -1,0 +1,16 @@
+#!/usr/bin/bash
+# Đặt hình nền. "senos-wallpaper ảnh.png" đổi hình và ghi nhớ lựa chọn.
+set -euo pipefail
+chosen="${XDG_CONFIG_HOME:-$HOME/.config}/senos/wallpaper"
+if [[ -n ${1:-} ]]; then
+    if [[ ! -f $1 ]]; then
+        echo "Không tìm thấy ảnh: $1" >&2
+        exit 1
+    fi
+    mkdir -p "$(dirname "$chosen")"
+    ln -sfn "$(realpath -- "$1")" "$chosen"
+fi
+image=/usr/share/senos/wallpapers/senos-dawn.png
+[[ -e $chosen ]] && image="$chosen"
+pkill -x -u "$UID" swaybg || true
+setsid --fork swaybg --output '*' --image "$image" --mode fill

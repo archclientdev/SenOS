@@ -1,0 +1,2 @@
+# Chỉ có trên USB: trình cài đặt cần quyền quản trị mà không hỏi mật khẩu.
+sen ALL=(ALL:ALL) NOPASSWD: ALL

@@ -1,0 +1,7 @@
+# Màn hình đăng nhập của SenOS
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --asterisks --greeting 'SenOS' --cmd start-hyprland"
+user = "greeter"

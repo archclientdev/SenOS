@@ -1,0 +1,68 @@
+name: Tạo ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  iso:
+    name: senos-x86_64.iso
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write # chỉ để đính ISO vào Release khi đẩy thẻ v*
+    steps:
+      - name: Giải phóng ổ đĩa
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v6
+      - name: Tạo ISO trong Arch Linux
+        run: |
+          docker run --rm --privileged \
+            --volume "$PWD:/src" --workdir /src archlinux:latest \
+            bash -c 'pacman -Syu --noconfirm --needed archiso grub python && bash scripts/build-iso.sh'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: senos-iso
+          path: |
+            out/*.iso
+            out/*.sha256
+          compression-level: 0
+          if-no-files-found: error
+      - name: Đính ISO vào Release (khi đẩy thẻ v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd out
+          iso=$(basename "$(ls ./*.iso)")
+          assets=("$iso" "$iso.sha256")
+          {
+            echo "Bản thử nghiệm. ISO được dựng tự động bằng GitHub Actions và **chưa được tác giả"
+            echo "khởi động thử trên máy thật hay máy ảo**. Hãy thử trong máy ảo trước. Trình cài đặt"
+            echo "xóa toàn bộ ổ bạn chọn, nên đừng thử trên ổ chứa dữ liệu chưa sao lưu."
+            echo
+            echo "Kiểm tra tệp: \`sha256sum -c $iso.sha256\`. Ghi ra USB và cài đặt: xem README."
+          } > ../notes.md
+          # GitHub giới hạn mỗi tệp trong Release dưới 2 GiB: lớn hơn thì chia nhỏ.
+          if (( $(stat -c %s "$iso") >= ${ASSET_LIMIT:-2147483648} )); then
+            split -b "${ASSET_PART:-1900M}" -d "$iso" "$iso.part"
+            assets=("$iso".part* "$iso.sha256")
+            {
+              echo
+              echo "Tệp ISO được chia nhỏ vì GitHub giới hạn 2 GiB mỗi tệp. Ghép lại rồi kiểm tra:"
+              echo
+              echo '```bash'
+              echo "cat $iso.part* > $iso"
+              echo "sha256sum -c $iso.sha256"
+              echo '```'
+            } >> ../notes.md
+          fi
+          gh release create "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" \
+            --title "SenOS ${TAG#v}" --notes-file ../notes.md --prerelease

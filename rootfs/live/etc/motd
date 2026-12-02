@@ -1,0 +1,9 @@
+
+Chào mừng đến với SenOS (phiên chạy từ USB).
+
+  Cài đặt bằng giao diện    senos-install gui    (trên desktop: Super + I)
+  Cài đặt bằng dòng lệnh    sudo senos-install
+  Kết nối Wi-Fi             nmtui
+  Mở desktop                start-hyprland
+
+Tài khoản USB: sen / sen

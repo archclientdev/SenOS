@@ -1,0 +1,4 @@
+# NVMe không cần bộ lập lịch, SSD và eMMC dùng mq-deadline, ổ cứng cơ dùng bfq
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="nvme*", ATTR{queue/scheduler}="none"
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="sd*|mmcblk*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
+ACTION=="add|change", ENV{DEVTYPE}=="disk", KERNEL=="sd*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"

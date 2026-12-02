@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CH Play
+Comment=Mở cửa hàng ứng dụng của Google trong Android
+Exec=senos-android play
+Icon=senos-play
+Terminal=false
+Categories=System;
+Keywords=android;apk;app;

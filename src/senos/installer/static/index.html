@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenOS Cài đặt</title>
+  <link rel="icon" href="/assets/lotus.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/installer.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="pond">
+        <svg id="lotus" viewBox="0 0 240 200" role="img" aria-label="Hoa sen nở theo tiến trình cài đặt"></svg>
+      </div>
+      <p class="brand">SenOS</p>
+      <ol class="steps" aria-label="Các bước cài đặt">
+        <li data-step="welcome">Kiểm tra máy</li>
+        <li data-step="disk">Ổ đĩa</li>
+        <li data-step="account">Tài khoản</li>
+        <li data-step="confirm">Xác nhận</li>
+        <li data-step="progress">Cài đặt</li>
+      </ol>
+      <p class="demo" id="demo-note" hidden>Chế độ xem thử. Máy của bạn không bị thay đổi.</p>
+    </aside>
+
+    <main>
+      <div class="content" id="content">
+        <p class="notice error" id="offline" role="alert" hidden>
+          Mất kết nối với trình cài đặt. Hãy đóng cửa sổ này và mở lại.
+        </p>
+
+        <section id="page-welcome" hidden>
+          <h1 tabindex="-1">Cài SenOS lên máy này</h1>
+          <p class="lead">Trình cài đặt kiểm tra máy trước. Chưa có gì bị thay đổi cho tới khi bạn gõ câu xác nhận ở bước 4.</p>
+          <ul class="checks" id="checks" aria-live="polite"></ul>
+          <button type="button" id="recheck">Kiểm tra lại</button>
+        </section>
+
+        <section id="page-disk" hidden>
+          <h1 tabindex="-1">Cài vào ổ đĩa nào?</h1>
+          <p class="lead">Toàn bộ dữ liệu trên ổ được chọn sẽ bị xóa. Hãy sao lưu trước.</p>
+          <div class="disks" id="disks" role="radiogroup" aria-label="Danh sách ổ đĩa"></div>
+          <p class="field-error" data-error="disk"></p>
+          <button type="button" id="rescan">Quét lại ổ đĩa</button>
+          <h2>Hệ thống tệp</h2>
+          <div class="choices" id="filesystems"></div>
+        </section>
+
+        <section id="page-account" hidden>
+          <h1 tabindex="-1">Tạo tài khoản</h1>
+          <p class="lead">Tài khoản này dùng để đăng nhập và có quyền quản trị qua lệnh sudo.</p>
+          <form id="account" novalidate>
+            <label>Tên hiển thị
+              <input type="text" name="full_name" maxlength="64" autocomplete="off">
+              <span class="field-error" data-error="full_name"></span>
+            </label>
+            <label>Tên đăng nhập
+              <input type="text" name="username" maxlength="32" autocomplete="off" spellcheck="false">
+              <span class="field-error" data-error="username"></span>
+            </label>
+            <label>Mật khẩu
+              <input type="password" name="password" maxlength="256" autocomplete="new-password">
+              <span class="field-error" data-error="password"></span>
+            </label>
+            <label>Nhập lại mật khẩu
+              <input type="password" name="password_again" maxlength="256" autocomplete="new-password">
+              <span class="field-error" data-error="password_again"></span>
+            </label>
+            <label>Tên máy
+              <input type="text" name="hostname" value="senos" maxlength="63" autocomplete="off" spellcheck="false">
+              <span class="field-error" data-error="hostname"></span>
+            </label>
+            <label>Múi giờ
+              <select name="timezone"></select>
+              <span class="field-error" data-error="timezone"></span>
+            </label>
+            <label>Ngôn ngữ
+              <select name="locale"></select>
+              <span class="field-error" data-error="locale"></span>
+            </label>
+            <label>Bàn phím
+              <select name="keyboard"></select>
+              <span class="field-error" data-error="keyboard"></span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" name="android" checked>
+              <span><strong>Cài lớp Android</strong><small>Waydroid và công cụ cài APK. Android tự tải ở nền (khoảng 1 GB, cần mạng) sau lần khởi động đầu, bạn không phải gõ lệnh.</small></span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" name="nvidia">
+              <span><strong>Driver NVIDIA mở</strong><small id="nvidia-hint">Chỉ chọn với card GTX 16xx hoặc RTX. Card cũ hơn dùng driver nouveau có sẵn.</small></span>
+            </label>
+          </form>
+        </section>
+
+        <section id="page-confirm" hidden>
+          <h1 tabindex="-1">Kiểm tra lần cuối</h1>
+          <p class="lead" id="confirm-lead"></p>
+          <div class="compare">
+            <div>
+              <h2>Hiện tại, sẽ bị xóa</h2>
+              <div id="before"></div>
+            </div>
+            <div>
+              <h2>Sau khi cài</h2>
+              <div id="after"></div>
+            </div>
+          </div>
+          <dl class="summary" id="summary"></dl>
+          <div id="warnings"></div>
+          <details>
+            <summary>Xem chính xác các lệnh sẽ chạy</summary>
+            <pre id="commands"></pre>
+          </details>
+          <div class="confirm">
+            <label for="phrase">Gõ <code id="expected"></code> để đồng ý xóa ổ đĩa</label>
+            <input type="text" id="phrase" autocomplete="off" spellcheck="false">
+            <div class="meter" aria-hidden="true"><span id="phrase-meter"></span></div>
+            <p class="field-error" data-error="confirm" role="alert"></p>
+          </div>
+        </section>
+
+        <section id="page-progress" hidden>
+          <h1 tabindex="-1" id="progress-title">Đang cài SenOS</h1>
+          <p class="lead" id="progress-lead">Giữ máy cắm điện và kết nối mạng. Đừng rút USB.</p>
+          <p class="notice error" id="failure" role="alert" hidden></p>
+          <p class="percent"><output id="percent">0%</output></p>
+          <div class="meter big" role="progressbar" aria-label="Tiến trình cài đặt" aria-valuemin="0" aria-valuemax="100" id="bar"><span id="bar-fill"></span></div>
+          <ol class="tasks" id="tasks"></ol>
+          <details id="log-box">
+            <summary>Nhật ký chi tiết</summary>
+            <pre id="log"></pre>
+          </details>
+        </section>
+      </div>
+
+      <footer>
+        <button type="button" id="back">Quay lại</button>
+        <p id="hint" role="status"></p>
+        <button type="button" id="next" class="primary">Tiếp tục</button>
+      </footer>
+    </main>
+  </div>
+  <script src="/assets/api.js"></script>
+  <script src="/assets/lotus.js"></script>
+  <script src="/assets/installer.js"></script>
+</body>
+</html>

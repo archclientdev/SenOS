@@ -1,0 +1,21 @@
+[Unit]
+Description=SenOS: tải và chuẩn bị Android sau lần khởi động đầu
+ConditionPathExists=/usr/bin/waydroid
+ConditionPathExists=!/var/lib/waydroid/waydroid.cfg
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/senos-android provision
+# Chưa có mạng hay máy chủ bận: thử lại. Thiếu gói hay nhân (mã 2): dừng hẳn.
+Restart=on-failure
+RestartSec=5min
+RestartPreventExitStatus=2
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

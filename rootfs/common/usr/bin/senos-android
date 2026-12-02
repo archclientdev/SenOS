@@ -1,0 +1,10 @@
+#!/usr/bin/python3 -I
+"""Quản lý lớp Android."""
+
+import sys
+
+sys.path.insert(0, "/usr/lib/senos")
+
+from senos.android.cli import main  # noqa: E402
+
+sys.exit(main())

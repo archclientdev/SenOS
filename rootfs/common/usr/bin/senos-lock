@@ -1,0 +1,7 @@
+#!/usr/bin/bash
+# Khóa màn hình, không bao giờ mở hai lớp khóa cùng lúc.
+set -euo pipefail
+pidof -q hyprlock && exit 0
+config="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprlock.conf"
+[[ -f $config ]] || config=/usr/share/senos/hypr/hyprlock.conf
+exec hyprlock --config "$config"

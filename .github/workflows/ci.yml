@@ -1,0 +1,92 @@
+name: Kiểm tra
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Cài công cụ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y liblua5.4-0
+          pip install -r requirements-dev.txt
+      - run: ruff check src tests scripts
+      - run: ruff format --check src tests scripts
+      - run: mypy
+      - run: pytest
+
+  scripts:
+    name: Shell và JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: ShellCheck
+        run: |
+          mapfile -t scripts < <(grep -rlE '^#!/usr/bin/(env )?bash' scripts rootfs)
+          shellcheck --severity=warning "${scripts[@]}"
+          shellcheck --severity=warning --shell=sh rootfs/*/etc/profile.d/*.sh
+      - name: Cú pháp JavaScript
+        run: |
+          for file in src/senos/*/static/*.js; do
+            node --check "$file"
+          done
+
+  interface:
+    name: Giao diện ứng dụng
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: playwright install --with-deps chromium
+      - run: python scripts/ui_walkthrough.py --out screenshots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: anh-giao-dien
+          path: screenshots/
+
+  arch:
+    name: Tương thích Arch Linux
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Chuẩn bị
+        run: pacman -Syu --noconfirm --needed git python archiso
+      - uses: actions/checkout@v6
+      - name: Gói và xung đột tệp
+        run: |
+          pacman -Fy --noconfirm
+          python scripts/check_arch_packages.py
+      - name: Dựng profile từ releng thật
+        run: bash scripts/build-iso.sh --prepare-only
+      - name: Kiểm tra cấu hình Hyprland (chỉ cảnh báo)
+        continue-on-error: true
+        run: |
+          pacman -S --noconfirm --needed hyprland
+          cp -r rootfs/common/usr/share/senos /usr/share/
+          useradd --create-home check
+          runuser -u check -- env XDG_RUNTIME_DIR=/tmp \
+            Hyprland --verify-config --config "$PWD/rootfs/common/etc/skel/.config/hypr/hyprland.lua"

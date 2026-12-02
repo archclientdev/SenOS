@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Android
+Comment=Mở màn hình Android
+Exec=senos-android open
+Icon=senos-android
+Terminal=false
+Categories=System;
+Keywords=android;apk;app;

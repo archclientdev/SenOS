@@ -1,0 +1,23 @@
+#!/usr/bin/bash
+# Chụp màn hình: lưu vào Pictures/Screenshots và chép vào bộ nhớ tạm.
+set -euo pipefail
+mode="${1:-screen}"
+case "$mode" in
+    screen | area) ;;
+    *)
+        echo "Dùng: senos-screenshot [screen|area]" >&2
+        exit 2
+        ;;
+esac
+pictures=$(xdg-user-dir PICTURES 2>/dev/null || true)
+[[ -n $pictures && $pictures != "$HOME" ]] || pictures="$HOME/Pictures"
+mkdir -p "$pictures/Screenshots"
+file="$pictures/Screenshots/SenOS-$(date +%Y%m%d-%H%M%S).png"
+if [[ $mode == area ]]; then
+    region=$(slurp) || exit 0
+    grim -g "$region" "$file"
+else
+    grim "$file"
+fi
+wl-copy --type image/png <"$file"
+notify-send --icon "$file" "Đã chụp màn hình" "$file"

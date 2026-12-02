@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+# USB cài đặt: mở trình cài đặt. Máy đã cài: khóa màn hình khi rảnh.
+set -euo pipefail
+if [[ -d /run/archiso ]]; then
+    exec senos-install gui
+fi
+config="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hypridle.conf"
+[[ -f $config ]] || config=/usr/share/senos/hypr/hypridle.conf
+exec hypridle --config "$config"

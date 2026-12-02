@@ -1,0 +1,17 @@
+#!/usr/bin/bash
+# Gắn nhận diện SenOS lên các gói của Arch. Chạy lại bao nhiêu lần cũng được.
+# Được gọi bởi trình cài đặt và bởi hook pacman sau khi các gói liên quan cập nhật.
+set -euo pipefail
+
+install -Dm644 /usr/share/senos/os-release /usr/lib/os-release
+install -Dm644 /usr/share/senos/issue /etc/issue
+
+if command -v update-mime-database >/dev/null; then
+    update-mime-database /usr/share/mime
+fi
+if command -v update-desktop-database >/dev/null; then
+    update-desktop-database --quiet /usr/share/applications
+fi
+if command -v gtk-update-icon-cache >/dev/null && [[ -f /usr/share/icons/hicolor/index.theme ]]; then
+    gtk-update-icon-cache --quiet --force /usr/share/icons/hicolor
+fi

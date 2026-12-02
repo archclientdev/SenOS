@@ -1,0 +1,19 @@
+[Default Applications]
+application/vnd.android.package-archive=senos-pkg.desktop
+application/x-xapk=senos-pkg.desktop
+application/x-apks=senos-pkg.desktop
+application/x-apkm=senos-pkg.desktop
+inode/directory=thunar.desktop
+text/html=chromium.desktop
+x-scheme-handler/http=chromium.desktop
+x-scheme-handler/https=chromium.desktop
+application/pdf=chromium.desktop
+image/png=imv.desktop
+image/jpeg=imv.desktop
+image/webp=imv.desktop
+image/gif=imv.desktop
+video/mp4=mpv.desktop
+video/x-matroska=mpv.desktop
+video/webm=mpv.desktop
+audio/mpeg=mpv.desktop
+audio/flac=mpv.desktop

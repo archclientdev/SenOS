@@ -1,0 +1,191 @@
+/* SenOS design tokens: a lotus pond at dawn. */
+:root {
+  --pond-deep: #08262a;
+  --pond: #0d3236;
+  --pond-raised: #134146;
+  --pond-hover: #185056;
+  --line: #2b6164;
+  --mist: #edf8f4;
+  --mist-dim: #a6cbc4;
+  --petal: #f891b4;
+  --petal-strong: #e4578d;
+  --pod: #f5d06f;
+  --leaf: #74cf9d;
+  --coral: #ff9a86;
+  --ink: #2a0a17;
+  --radius-card: 18px;
+  --radius-field: 10px;
+  --font: Inter, "Noto Sans", "Noto Sans CJK SC", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--pond);
+  color: var(--mist);
+  font: 15px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin: 24px 0 10px;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 12px;
+  max-width: 66ch;
+}
+
+.lead {
+  color: var(--mist-dim);
+  margin-bottom: 22px;
+}
+
+button {
+  font: inherit;
+  font-weight: 620;
+  color: var(--mist);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--pond-hover);
+}
+
+button.primary {
+  color: var(--ink);
+  background: var(--petal);
+  border-color: var(--petal);
+}
+
+button.primary:hover:not(:disabled) {
+  background: #ffa8c4;
+}
+
+button.danger {
+  color: var(--ink);
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+button.danger:hover:not(:disabled) {
+  background: #ffb3a4;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pod);
+  outline-offset: 2px;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--mist);
+  background: var(--pond-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-field);
+  padding: 10px 12px;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--coral);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--petal);
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+}
+
+code {
+  font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", "DejaVu Sans Mono", monospace;
+  font-size: 0.94em;
+  background: var(--pond-deep);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.meter {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pond-deep);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--petal);
+  transition: width 0.45s ease;
+}
+
+.notice {
+  border-left: 4px solid var(--pod);
+  background: var(--pond-raised);
+  border-radius: 4px var(--radius-field) var(--radius-field) 4px;
+  padding: 11px 14px;
+  margin: 0 0 10px;
+}
+
+.notice.error {
+  border-left-color: var(--coral);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,5 @@
+# Mọi file văn bản dùng LF: script có CRLF sẽ không chạy được trên Linux.
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.iso binary

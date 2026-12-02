@@ -1,0 +1,11 @@
+#!/usr/bin/bash
+# Chỉ chạy trên USB: tạo người dùng "sen" (mật khẩu "sen") cho phiên dùng thử.
+set -euo pipefail
+if [[ ! -d /run/archiso ]]; then
+    echo "live-setup chỉ dùng trên USB SenOS" >&2
+    exit 1
+fi
+if ! id -u sen >/dev/null 2>&1; then
+    useradd --create-home --groups wheel --shell /usr/bin/bash --comment "SenOS Live" sen
+    echo 'sen:sen' | chpasswd
+fi

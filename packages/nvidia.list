@@ -1,0 +1,5 @@
+# Chỉ cài khi chọn trình điều khiển NVIDIA (card từ đời Turing)
+nvidia-open-dkms
+nvidia-utils
+libva-nvidia-driver
+egl-wayland

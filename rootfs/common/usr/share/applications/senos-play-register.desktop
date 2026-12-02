@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Đăng ký CH Play
+Comment=Lấy mã thiết bị và mở trang đăng ký của Google
+Exec=senos-android register
+Icon=senos-play
+Terminal=false
+Categories=System;
+Keywords=android;play;google;

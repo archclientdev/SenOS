@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install SenOS
+Name[vi]=Cài SenOS
+Comment[vi]=Cài SenOS vào ổ đĩa của máy này
+Exec=senos-install gui
+Icon=senos
+Terminal=false
+Categories=System;

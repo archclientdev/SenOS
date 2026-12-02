@@ -1,0 +1,10 @@
+#!/usr/bin/python3 -I
+"""Chế độ SenOS: tự động, đẹp, nhẹ, tiết kiệm pin, chơi game."""
+
+import sys
+
+sys.path.insert(0, "/usr/lib/senos")
+
+from senos.mode.cli import main  # noqa: E402
+
+sys.exit(main())

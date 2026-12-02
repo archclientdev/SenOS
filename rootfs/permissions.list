@@ -1,0 +1,23 @@
+# Quyền truy cập đặc biệt. Mọi tệp không có ở đây là 644, thư mục là 755.
+# <đường dẫn> <uid:gid> <quyền>    (dùng cho cả ISO và máy đã cài)
+/usr/bin/senos-android 0:0 755
+/usr/bin/senos-bar 0:0 755
+/usr/bin/senos-clipboard 0:0 755
+/usr/bin/senos-game 0:0 755
+/usr/bin/senos-install 0:0 755
+/usr/bin/senos-keys 0:0 755
+/usr/bin/senos-launcher 0:0 755
+/usr/bin/senos-lock 0:0 755
+/usr/bin/senos-mode 0:0 755
+/usr/bin/senos-notifications 0:0 755
+/usr/bin/senos-optimize 0:0 755
+/usr/bin/senos-pkg 0:0 755
+/usr/bin/senos-power 0:0 755
+/usr/bin/senos-screenshot 0:0 755
+/usr/bin/senos-session 0:0 755
+/usr/bin/senos-wallpaper 0:0 755
+/usr/local/bin/neofetch 0:0 755
+/usr/lib/senos/system-apply 0:0 755
+/usr/lib/senos/live-setup 0:0 755
+/etc/sudoers.d 0:0 750
+/etc/sudoers.d/10-senos-live 0:0 440

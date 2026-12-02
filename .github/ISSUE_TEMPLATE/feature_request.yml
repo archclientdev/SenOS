@@ -1,0 +1,28 @@
+name: Đề xuất tính năng
+description: Một thứ SenOS nên làm được
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Bạn muốn làm được việc gì
+      description: Mô tả việc cần làm, không cần nghĩ sẵn cách làm
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Hiện bạn làm việc đó bằng cách nào
+      description: Cách làm tạm trên SenOS hoặc trên hệ điều hành khác
+  - type: dropdown
+    attributes:
+      label: Thuộc phần nào
+      options:
+        - Trình cài đặt
+        - Desktop Hyprland
+        - Android và Waydroid
+        - Tối ưu hiệu năng
+        - Phần cứng
+        - Dựng ISO
+        - Tài liệu
+        - Khác
+    validations:
+      required: true

@@ -1,0 +1,30 @@
+name: Báo lỗi
+description: SenOS hoạt động không đúng
+labels: [bug]
+body:
+  - type: input
+    attributes:
+      label: Phiên bản SenOS
+      placeholder: "0.3.2"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Máy đang dùng
+      description: Kết quả của lệnh fastfetch (hoặc tên máy, CPU, GPU, card Wi-Fi)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Đã làm gì và thấy gì
+      description: Các bước, kết quả bạn mong đợi và kết quả thực tế
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Nhật ký
+      description: >-
+        Ví dụ /var/log/senos-install.log, senos-android doctor, journalctl -b -p err.
+        Hãy xóa thông tin cá nhân trước khi dán.
+      render: text
